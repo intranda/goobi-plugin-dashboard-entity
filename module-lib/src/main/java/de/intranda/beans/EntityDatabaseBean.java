@@ -6,12 +6,12 @@ import java.util.Collections;
 import java.util.List;
 
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.lang.StringUtils;
 
 import de.intranda.goobi.plugins.model.EntityConfig;
 import de.intranda.goobi.plugins.model.EntityType;
 import de.sub.goobi.config.ConfigPlugins;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.Helper;
 import de.sub.goobi.persistence.managers.ProcessManager;
 import jakarta.enterprise.context.SessionScoped;
@@ -28,7 +28,7 @@ public class EntityDatabaseBean implements Serializable {
 
     private void loadConfiguration() {
         XMLConfiguration config = ConfigPlugins.getPluginConfig("intranda_workflow_entity_editor");
-        config.setExpressionEngine(new XPathExpressionEngine());
+        config.setExpressionEngine(new SafeXPathExpressionEngine());
         configuration = new EntityConfig(config, false);
     }
 
